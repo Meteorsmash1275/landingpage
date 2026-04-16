@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Palm Haven Resort - Home</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        
+        :root {
+            --bg-gradient-start: #87CEEB;
+            --bg-gradient-mid1: #E0F6FF;
+            --bg-gradient-mid2: #FFF8DC;
+            --bg-gradient-end: #FFE4B5;
+            --text-primary: #2E8B57;
+            --text-secondary: #FF6B6B;
+            --card-bg: rgba(255,255,255,0.95);
+            --nav-bg: rgba(255,255,255,0.95);
+            --shadow: rgba(0,0,0,0.15);
+        }
+
+        [data-theme="dark"] {
+            --bg-gradient-start: #1a1a2e;
+            --bg-gradient-mid1: #16213e;
+            --bg-gradient-mid2: #0f3460;
+            --bg-gradient-end: #e94560;
+            --text-primary: #4ecca3;
+            --text-secondary: #e94560;
+            --card-bg: rgba(30,30,46,0.95);
+            --nav-bg: rgba(30,30,46,0.95);
+            --shadow: rgba(0,0,0,0.3);
+        }
+        
+        body { 
+            background: linear-gradient(180deg, var(--bg-gradient-start) 0%, var(--bg-gradient-mid1) 30%, var(--bg-gradient-mid2) 70%, var(--bg-gradient-end) 100%); 
+            min-height: 100vh;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+        
+        nav { 
+            background: var(--nav-bg); 
+            padding: 15px 30px; 
+            position: fixed; 
+            width: 100%; 
+            top: 0; 
+            box-shadow: 0 2px 10px var(--shadow);
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 3px solid var(--text-secondary);
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+        
+        .nav-links { 
+            display: flex; 
+            gap: 30px; 
+            list-style: none; 
+        }
+        
+        .nav-links a { 
+            text-decoration: none; 
+            color: var(--text-primary); 
+            font-weight: 600; 
+            transition: all 0.3s ease;
+            padding: 8px 16px;
+            border-radius: 20px;
+        }
+        
+        .nav-links a:hover { 
+            background: #20B2AA; 
+            color: white; 
+        }
+
+        .search-container {
+            position: relative;
+            margin: 0 20px;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background: var(--card-bg);
+            border-radius: 50px;
+            padding: 8px 20px;
+            box-shadow: 0 2px 10px var(--shadow);
+            border: 2px solid #e0e0e0;
+            min-width: 300px;
+        }
+
+        .search-bar input {
+            border: none;
+            outline: none;
+            flex: 1;
+            padding: 5px 10px;
+            font-size: 1em;
+            background: transparent;
+            color: inherit;
+        }
+
+        .search-bar button {
+            background: var(--text-secondary);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .auth-btn {
+            padding: 10px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-size: 0.95em;
+        }
+
+        .btn-login {
+            background: transparent;
+            border: 2px solid #667eea;
+            color: #667eea;
+        }
+
+        .btn-login:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-signup {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+        }
+
+        .user-profile {
+            position: relative;
+            display: none;
+        }
+
+        .user-profile.active {
+            display: block;
+        }
+
+        .profile-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .profile-avatar {
+            width: 35px;
+            height: 35px;
+            background: white;
+            color: #667eea;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 120%;
+            right: 0;
+            background: var(--card-bg);
+            border-radius: 15px;
+            box-shadow: 0 10px 40px var(--shadow);
+            min-width: 250px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+        }
+
+        .dropdown-menu.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .dropdown-avatar {
+            width: 60px;
+            height: 60px;
+            background: white;
+            color: #667eea;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8em;
+            font-weight: bold;
+            margin: 0 auto 10px;
+        }
+
+        .dropdown-items {
+            padding: 10px 0;
+        }
+
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 20px;
+            color: inherit;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .dropdown-item:hover {
+            background: rgba(102,126,234,0.1);
+        }
+
+        .dropdown-divider {
+            height: 1px;
+            background: #e0e0e0;
+            margin: 10px 0;
+        }
+
+        .dropdown-item.logout {
+            color: #e74c3c;
+        }
+        
+        .container { 
+            padding: 140px 20px 40px; 
+            max-width: 1400px; 
+            margin: 0 auto; 
+        }
+        
+        h1 { 
+            text-align: center; 
+            color: var(--text-primary); 
+            margin-bottom: 10px; 
+            font-size: 2.5em; 
+        }
+        
+        .subtitle { 
+            text-align: center; 
+            color: var(--text-secondary); 
+            margin-bottom: 40px; 
+        }
+        
+        .rooms-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 30px; 
+        }
+        
+        .room-card { 
+            background: var(--card-bg); 
+            border-radius: 20px; 
+            overflow: hidden; 
+            box-shadow: 0 8px 25px var(--shadow);
+            transition: all 0.4s ease;
+        }
+        
+        .room-card:hover { 
+            transform: translateY(-10px); 
+        }
+
+        .room-image-container {
+            position: relative;
+            overflow: hidden;
+            height: 220px;
+        }
+        
+        .room-img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+            transition: transform 0.5s ease;
+        }
+
+        .room-card:hover .room-img {
+            transform: scale(1.1);
+        }
+
+        .book-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .room-card:hover .book-overlay {
+            opacity: 1;
+        }
+
+        .book-btn {
+            background: var(--text-secondary);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1em;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+        }
+        
+        .room-info { 
+            padding: 20px; 
+        }
+        
+        .room-info h3 { 
+            color: var(--text-primary); 
+            margin-bottom: 8px; 
+            font-size: 1.2em;
+        }
+        
+        .room-info p { 
+            color: #666; 
+            margin-bottom: 10px; 
+            font-size: 0.95em;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .price { 
+            color: var(--text-secondary); 
+            font-size: 1.3em; 
+            font-weight: bold;
+        }
+
+        .login-modal, .booking-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 3000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-modal.active, .booking-modal.active {
+            display: flex;
+        }
+
+        .login-modal-content {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            max-width: 450px;
+            animation: slideUp 0.4s ease;
+        }
+
+        .lock-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .modal-btn {
+            padding: 15px 35px;
+            border-radius: 30px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .modal-btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .modal-btn-secondary {
+            background: transparent;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .booking-content {
+            background: var(--card-bg);
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .booking-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 20px 20px 0 0;
+            position: relative;
+        }
+
+        .close-booking {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.8em;
+            color: white;
+            cursor: pointer;
+        }
+
+        .booking-body {
+            padding: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+        }
+
+        .date-group {
+            margin-bottom: 15px;
+        }
+
+        .date-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .date-group input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+        }
+
+        .nights-calc {
+            background: rgba(102,126,234,0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .calc-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .calc-row.total {
+            border-top: 2px solid #667eea;
+            margin-top: 10px;
+            padding-top: 10px;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .confirm-booking-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #FF6B6B 0%, #ee5a5a 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ADMIN STYLES - ADDED */
+        .admin-panel {
+            display: none;
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            width: 400px;
+            max-height: 80vh;
+            background: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: 0 10px 40px var(--shadow);
+            z-index: 2000;
+            overflow: hidden;
+            flex-direction: column;
+        }
+
+        .admin-panel.active {
+            display: flex;
+        }
+
+        .admin-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .admin-header h3 {
+            margin: 0;
+        }
+
+        .admin-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5em;
+            cursor: pointer;
+        }
+
+        .admin-content {
+            padding: 20px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .admin-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .admin-stat-card {
+            background: rgba(102,126,234,0.1);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .admin-stat-number {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .admin-stat-label {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .admin-section {
+            margin-bottom: 20px;
+        }
+
+        .admin-section h4 {
+            margin-bottom: 10px;
+            color: var(--text-primary);
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 5px;
+        }
+
+        .booking-list {
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .booking-item {
+            background: rgba(0,0,0,0.05);
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            font-size: 0.9em;
+        }
+
+        .booking-item strong {
+            color: #667eea;
+        }
+
+        .admin-login-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 3001;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .admin-login-modal.active {
+            display: flex;
+        }
+
+        .admin-login-box {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .admin-login-box h2 {
+            margin-bottom: 20px;
+            color: var(--text-primary);
+        }
+
+        .admin-login-box input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+        }
+
+        .admin-login-box button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .admin-error {
+            color: #e74c3c;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .clear-data-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .export-btn {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-left">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contacts</a></li>
+                <li><a href="policy.html">Policy</a></li>   
+            </ul>
+            
+            <div class="search-container">
+                <div class="search-bar">
+                    <span>🔍</span>
+                    <input type="text" id="searchInput" placeholder="Search rooms..." onkeyup="handleSearch()">
+                    <button onclick="clearSearch()">Clear</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="auth-buttons" id="authButtons">
+            <a href="signup.html?login" class="auth-btn btn-login">Login</a>
+            <a href="signup.html" class="auth-btn btn-signup">Sign Up</a>
+        </div>
+
+        <div class="user-profile" id="userProfile">
+            <button class="profile-btn" onclick="toggleDropdown()">
+                <div class="profile-avatar" id="navAvatar">?</div>
+                <span id="navUsername">User</span>
+                <span>▼</span>
+            </button>
+            
+            <div class="dropdown-menu" id="userDropdown">
+                <div class="dropdown-header">
+                    <div class="dropdown-avatar" id="dropdownAvatar">?</div>
+                    <div class="dropdown-username" id="dropdownUsername">Username</div>
+                    <div class="dropdown-email" id="dropdownEmail">email@example.com</div>
+                </div>
+                
+                <div class="dropdown-items">
+                    <a href="settings.html" class="dropdown-item">
+                        <span>⚙️</span> Settings
+                    </a>
+                    <a href="#" class="dropdown-item" onclick="showMyBookings()">
+                        <span>📅</span> My Bookings
+                    </a>
+                    <a href="#" class="dropdown-item" onclick="showProfile()">
+                        <span>👤</span> Profile
+                    </a>
+                    
+                    <div class="dropdown-divider"></div>
+                    
+                    <a href="#" class="dropdown-item logout" onclick="logout()">
+                        <span>🚪</span> Logout
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>Palm Haven Resort</h1>
+        <p class="subtitle">Your Paradise Getaway in the Philippines</p>
+        
+        <div class="rooms-grid" id="roomsGrid"></div>
+    </div>
+
+    <!-- Login Required Modal -->
+    <div class="login-modal" id="loginModal" onclick="closeLoginModalOnOverlay(event)">
+        <div class="login-modal-content" onclick="event.stopPropagation()">
+            <div class="lock-icon">🔒</div>
+            <h2>Login Required</h2>
+            <p>Please login or create an account to book your stay at Palm Haven Resort.</p>
+            <div class="modal-buttons">
+                <a href="signup.html?login" class="modal-btn modal-btn-primary">Login</a>
+                <a href="signup.html" class="modal-btn modal-btn-secondary">Sign Up</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Modal (UPDATED with phone and payment) -->
+    <div class="booking-modal" id="bookingModal" onclick="closeBookingOnOverlay(event)">
+        <div class="booking-content" onclick="event.stopPropagation()">
+            <div class="booking-header">
+                <span class="close-booking" onclick="closeBooking()">&times;</span>
+                <h2>Book Your Stay</h2>
+                <p id="bookingRoomName">Room Name</p>
+            </div>
+            <div class="booking-body">
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" id="guestName" placeholder="Enter your full name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Phone Number *</label>
+                    <input type="tel" id="guestPhone" placeholder="e.g., 09123456789" required>
+                </div>
+                
+                <div class="date-group">
+                    <label>Check-in Date *</label>
+                    <input type="date" id="checkIn" onchange="calculateTotal()" min="">
+                </div>
+                
+                <div class="date-group">
+                    <label>Check-out Date *</label>
+                    <input type="date" id="checkOut" onchange="calculateTotal()" min="">
+                </div>
+                
+                <div class="form-group">
+                    <label>Payment Method *</label>
+                    <select id="paymentMethod" required>
+                        <option value="">Select payment method</option>
+                        <option value="Cash">💵 Cash (Pay at resort)</option>
+                        <option value="GCash">📱 GCash</option>
+                        <option value="Bank Transfer">🏦 Bank Transfer</option>
+                    </select>
+                </div>
+                
+                <div class="nights-calc">
+                    <div class="calc-row">
+                        <span>Price per night:</span>
+                        <span id="pricePerNight">₱0</span>
+                    </div>
+                    <div class="calc-row">
+                        <span>Nights:</span>
+                        <span id="numNights">0</span>
+                    </div>
+                    <div class="calc-row total">
+                        <span>Total Amount:</span>
+                        <span id="totalAmount">₱0</span>
+                    </div>
+                </div>
+                
+                <button class="confirm-booking-btn" onclick="confirmBooking()">Confirm Booking</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADMIN SYSTEM - ADDED -->
+    <!-- Admin Login Modal -->
+    <div class="admin-login-modal" id="adminLoginModal" onclick="closeAdminLoginOnOverlay(event)">
+        <div class="admin-login-box" onclick="event.stopPropagation()">
+            <h2>🔐 Admin Access</h2>
+            <p style="color: #666; margin-bottom: 20px;">Palm Haven Resort Management</p>
+            <input type="password" id="adminPasswordInput" placeholder="Enter admin password" autofocus>
+            <button onclick="adminLogin()">Access Dashboard</button>
+            <p class="admin-error" id="adminError">Incorrect password!</p>
+        </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div class="admin-panel" id="adminPanel">
+        <div class="admin-header">
+            <div>
+                <h3>🎛️ Admin Dashboard</h3>
+                <small style="opacity: 0.9;">Welcome, Ron Gabriel</small>
+            </div>
+            <button class="admin-close" onclick="closeAdminPanel()">&times;</button>
+        </div>
+        <div class="admin-content">
+            <div class="admin-stats">
+                <div class="admin-stat-card">
+                    <div class="admin-stat-number" id="adminPageViews">0</div>
+                    <div class="admin-stat-label">Page Views</div>
+                </div>
+                <div class="admin-stat-card">
+                    <div class="admin-stat-number" id="adminTotalBookings">0</div>
+                    <div class="admin-stat-label">Total Bookings</div>
+                </div>
+                <div class="admin-stat-card">
+                    <div class="admin-stat-number" id="adminTotalRevenue">₱0</div>
+                    <div class="admin-stat-label">Revenue</div>
+                </div>
+                <div class="admin-stat-card">
+                    <div class="admin-stat-number" id="adminUniqueVisitors">0</div>
+                    <div class="admin-stat-label">Unique Visitors</div>
+                </div>
+            </div>
+
+            <div class="admin-section">
+                <h4>📊 Recent Bookings</h4>
+                <div class="booking-list" id="adminBookingList">
+                    <p style="color: #666; text-align: center;">No bookings yet</p>
+                </div>
+            </div>
+
+            <div class="admin-section">
+                <h4>👥 Registered Users</h4>
+                <div class="booking-list" id="adminUserList">
+                    <p style="color: #666; text-align: center;">No users registered</p>
+                </div>
+            </div>
+
+            <div class="admin-section">
+                <h4>⚙️ Actions</h4>
+                <button class="export-btn" onclick="exportData()">📥 Export All Data</button>
+                <button class="clear-data-btn" onclick="clearAllData()">🗑️ Clear All Data</button>
+            </div>
+
+            <div class="admin-section" style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #e0e0e0;">
+                <button onclick="adminLogout()" style="width: 100%; padding: 10px; background: #95a5a6; color: white; border: none; border-radius: 8px; cursor: pointer;">🚪 Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- NOTE: Admin toggle button removed from here - access admin via separate admin.html or console -->
+
+    <script>
+        // CONFIGURATION - CHANGE THIS PASSWORD!
+        const ADMIN_PASSWORD = 'RonGabriel2024!'; // 🔴 CHANGE THIS TO YOUR SECURE PASSWORD
+
+        const rooms = [
+            {
+                id: 1,
+                name: "Deluxe Ocean View",
+                description: "Wake up to breathtaking views of the crystal-clear waters. Features a king-sized bed, private balcony, and modern amenities.",
+                price: 4500,
+                image: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=800"
+            },
+            {
+                id: 2,
+                name: "Executive Suite",
+                description: "Spacious 60sqm suite with separate living area, premium furnishings, and panoramic beach views. Perfect for families.",
+                price: 7200,
+                image: "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800"
+            },
+            {
+                id: 3,
+                name: "Private Villa",
+                description: "Luxury villa with private pool, garden, and butler service. Experience ultimate privacy and comfort by the beach.",
+                price: 12000,
+                image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800"
+            },
+            {
+                id: 4,
+                name: "Garden Paradise Room",
+                description: "Surrounded by lush tropical gardens, this room offers tranquility and nature views with easy pool access.",
+                price: 3800,
+                image: "https://images.unsplash.com/photo-1590490360182-c33d57733427?w=800"
+            },
+            {
+                id: 5,
+                name: "Beachfront Suite",
+                description: "Step directly onto the white sand from your private terrace. Includes outdoor jacuzzi and sunset views.",
+                price: 9500,
+                image: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800"
+            },
+            {
+                id: 6,
+                name: "Royal Suite",
+                description: "Experience luxury at its finest with four-poster bed, private balcony, and panoramic ocean views.",
+                price: 15000,
+                image: "https://images.unsplash.com/photo-1591088398332-8a7791972843?w=800"
+            },
+            {
+                id: 7,
+                name: "Bamboo Bungalow",
+                description: "Eco-friendly traditional Filipino bamboo house with modern comforts. Experience authentic island living.",
+                price: 3200,
+                image: "https://images.unsplash.com/photo-1602002418816-5c0aeef426aa?w=800"
+            },
+            {
+                id: 8,
+                name: "Penthouse Suite",
+                description: "Top-floor luxury with 360° ocean views, private rooftop deck, and exclusive butler service.",
+                price: 18000,
+                image: "https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=800"
+            },
+            {
+                id: 9,
+                name: "Family Pool Villa",
+                description: "Spacious 2-bedroom villa with private pool, perfect for families. Kids' amenities included.",
+                price: 11000,
+                image: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800"
+            },
+            {
+                id: 10,
+                name: "Honeymoon Suite",
+                description: "Romantic retreat with canopy bed, champagne service, and couples' spa package included.",
+                price: 8500,
+                image: "https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=800"
+            },
+            {
+                id: 11,
+                name: "Treehouse Villa",
+                description: "Unique elevated villa among palm trees with glass floors and rope bridge access.",
+                price: 6800,
+                image: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800"
+            },
+            {
+                id: 12,
+                name: "Presidential Suite",
+                description: "Ultimate luxury with 3 bedrooms, private cinema, infinity pool, and 24/7 concierge.",
+                price: 25000,
+                image: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=800"
+            }
+        ];
+
+        let currentRoom = null;
+        let filteredRooms = [...rooms];
+
+        // ADMIN FUNCTIONS - ADDED
+        function initAdmin() {
+            trackPageView();
+            updateAdminStats();
+        }
+
+        function trackPageView() {
+            let views = parseInt(localStorage.getItem('admin_pageViews') || '0');
+            views++;
+            localStorage.setItem('admin_pageViews', views);
+            
+            // Track unique visitors
+            if (!localStorage.getItem('visitor_id')) {
+                localStorage.setItem('visitor_id', Date.now().toString());
+                let uniqueVisitors = parseInt(localStorage.getItem('admin_uniqueVisitors') || '0');
+                localStorage.setItem('admin_uniqueVisitors', uniqueVisitors + 1);
+            }
+        }
+
+        function showAdminLogin() {
+            document.getElementById('adminLoginModal').classList.add('active');
+            document.getElementById('adminPasswordInput').value = '';
+            document.getElementById('adminPasswordInput').focus();
+            document.getElementById('adminError').style.display = 'none';
+        }
+
+        function closeAdminLoginOnOverlay(event) {
+            if (event.target === event.currentTarget) {
+                document.getElementById('adminLoginModal').classList.remove('active');
+            }
+        }
+
+        function adminLogin() {
+            const input = document.getElementById('adminPasswordInput').value;
+            if (input === ADMIN_PASSWORD) {
+                localStorage.setItem('admin_session', 'active');
+                localStorage.setItem('admin_sessionExpiry', Date.now() + (24 * 60 * 60 * 1000)); // 24 hours
+                document.getElementById('adminLoginModal').classList.remove('active');
+                showAdminPanel();
+            } else {
+                document.getElementById('adminError').style.display = 'block';
+                setTimeout(() => {
+                    document.getElementById('adminError').style.display = 'none';
+                }, 3000);
+            }
+        }
+
+        function showAdminPanel() {
+            document.getElementById('adminPanel').classList.add('active');
+            updateAdminStats();
+            loadAdminData();
+        }
+
+        function closeAdminPanel() {
+            document.getElementById('adminPanel').classList.remove('active');
+        }
+
+        function updateAdminStats() {
+            // Page views
+            document.getElementById('adminPageViews').textContent = localStorage.getItem('admin_pageViews') || '0';
+            document.getElementById('adminUniqueVisitors').textContent = localStorage.getItem('admin_uniqueVisitors') || '0';
+            
+            // Calculate total bookings and revenue
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            let totalBookings = 0;
+            let totalRevenue = 0;
+            
+            users.forEach(user => {
+                if (user.bookings) {
+                    totalBookings += user.bookings.length;
+                    user.bookings.forEach(booking => {
+                        totalRevenue += booking.totalPrice || 0;
+                    });
+                }
+            });
+            
+            document.getElementById('adminTotalBookings').textContent = totalBookings;
+            document.getElementById('adminTotalRevenue').textContent = '₱' + totalRevenue.toLocaleString();
+        }
+
+        function loadAdminData() {
+            // Load recent bookings
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const bookingList = document.getElementById('adminBookingList');
+            const userList = document.getElementById('adminUserList');
+            
+            // Get all bookings sorted by date
+            let allBookings = [];
+            users.forEach(user => {
+                if (user.bookings) {
+                    user.bookings.forEach(booking => {
+                        allBookings.push({
+                            ...booking,
+                            username: user.username
+                        });
+                    });
+                }
+            });
+            
+            allBookings.sort((a, b) => new Date(b.bookedAt) - new Date(a.bookedAt));
+            
+            if (allBookings.length === 0) {
+                bookingList.innerHTML = '<p style="color: #666; text-align: center;">No bookings yet</p>';
+            } else {
+                bookingList.innerHTML = allBookings.slice(0, 10).map(booking => `
+                    <div class="booking-item">
+                        <strong>${booking.roomName}</strong><br>
+                        By: ${booking.username}<br>
+                        Guest: ${booking.guestName}<br>
+                        Phone: ${booking.guestPhone}<br>
+                        Dates: ${booking.checkIn} to ${booking.checkOut}<br>
+                        Amount: ₱${booking.totalPrice?.toLocaleString() || 0}<br>
+                        Payment: ${booking.paymentMethod}<br>
+                        <small style="color: #999;">${new Date(booking.bookedAt).toLocaleString()}</small>
+                    </div>
+                `).join('');
+            }
+            
+            // Load users
+            if (users.length === 0) {
+                userList.innerHTML = '<p style="color: #666; text-align: center;">No users registered</p>';
+            } else {
+                userList.innerHTML = users.map(user => `
+                    <div class="booking-item">
+                        <strong>${user.username}</strong><br>
+                        Email: ${user.email || 'N/A'}<br>
+                        Phone: ${user.phone || 'N/A'}<br>
+                        Bookings: ${(user.bookings || []).length}<br>
+                        <small style="color: #999;">Registered: ${user.createdAt ? new Date(user.createdAt).toLocaleDateString() : 'Unknown'}</small>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function exportData() {
+            const data = {
+                users: JSON.parse(localStorage.getItem('users') || '[]'),
+                pageViews: localStorage.getItem('admin_pageViews') || '0',
+                uniqueVisitors: localStorage.getItem('admin_uniqueVisitors') || '0',
+                exportDate: new Date().toISOString()
+            };
+            
+            const dataStr = JSON.stringify(data, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `palm-haven-data-${new Date().toISOString().split('T')[0]}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            alert('Data exported successfully!');
+        }
+
+        function clearAllData() {
+            if (confirm('⚠️ WARNING: This will delete ALL data including users, bookings, and analytics!\n\nAre you sure you want to continue?')) {
+                if (confirm('Final confirmation: Delete everything?')) {
+                    localStorage.removeItem('users');
+                    localStorage.removeItem('admin_pageViews');
+                    localStorage.removeItem('admin_uniqueVisitors');
+                    localStorage.removeItem('isLoggedIn');
+                    localStorage.removeItem('username');
+                    localStorage.removeItem('currentUser');
+                    alert('All data cleared!');
+                    updateAdminStats();
+                    loadAdminData();
+                }
+            }
+        }
+
+        function adminLogout() {
+            localStorage.removeItem('admin_session');
+            localStorage.removeItem('admin_sessionExpiry');
+            closeAdminPanel();
+        }
+
+        function checkAdminSession() {
+            const session = localStorage.getItem('admin_session');
+            const expiry = localStorage.getItem('admin_sessionExpiry');
+            
+            if (session === 'active' && expiry && Date.now() < parseInt(expiry)) {
+                // Session valid, show admin button (optional auto-open)
+            }
+        }
+
+        // Enter key support for admin login
+        document.getElementById('adminPasswordInput')?.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') adminLogin();
+        });
+
+        // Check admin session on load
+        checkAdminSession();
+
+        function checkLoginStatus() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            const authButtons = document.getElementById('authButtons');
+            const userProfile = document.getElementById('userProfile');
+
+            if (isLoggedIn) {
+                authButtons.style.display = 'none';
+                userProfile.classList.add('active');
+                
+                const username = localStorage.getItem('username');
+                const userData = JSON.parse(localStorage.getItem('currentUser') || '{}');
+                
+                document.getElementById('navAvatar').textContent = username.charAt(0).toUpperCase();
+                document.getElementById('navUsername').textContent = username;
+                document.getElementById('dropdownAvatar').textContent = username.charAt(0).toUpperCase();
+                document.getElementById('dropdownUsername').textContent = username;
+                document.getElementById('dropdownEmail').textContent = userData.email || 'No email';
+            }
+        }
+
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        }
+
+        checkLoginStatus();
+        loadTheme();
+        initAdmin(); // Initialize admin tracking
+
+        function handleSearch() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            
+            if (searchTerm === '') {
+                filteredRooms = [...rooms];
+            } else {
+                filteredRooms = rooms.filter(room => 
+                    room.name.toLowerCase().includes(searchTerm) || 
+                    room.description.toLowerCase().includes(searchTerm)
+                );
+            }
+            
+            generateRooms();
+        }
+
+        function clearSearch() {
+            document.getElementById('searchInput').value = '';
+            filteredRooms = [...rooms];
+            generateRooms();
+        }
+
+        function generateRooms() {
+            const grid = document.getElementById('roomsGrid');
+            
+            grid.innerHTML = filteredRooms.map(room => `
+                <div class="room-card">
+                    <div class="room-image-container">
+                        <img src="${room.image}" alt="${room.name}" class="room-img" onerror="this.src='https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800'">
+                        <div class="book-overlay">
+                            <button class="book-btn" onclick="handleBookClick(${room.id})">Book Now</button>
+                        </div>
+                    </div>
+                    <div class="room-info">
+                        <h3>${room.name}</h3>
+                        <p>${room.description}</p>
+                        <div class="price">₱${room.price.toLocaleString()}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function handleBookClick(roomId) {
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            
+            if (!isLoggedIn) {
+                document.getElementById('loginModal').classList.add('active');
+            } else {
+                openBooking(roomId);
+            }
+        }
+
+        function closeLoginModalOnOverlay(event) {
+            if (event.target === event.currentTarget) {
+                document.getElementById('loginModal').classList.remove('active');
+            }
+        }
+
+        function toggleDropdown() {
+            document.getElementById('userDropdown').classList.toggle('active');
+        }
+
+        document.addEventListener('click', function(event) {
+            const profile = document.querySelector('.user-profile');
+            if (profile && profile.classList.contains('active') && !profile.contains(event.target)) {
+                document.getElementById('userDropdown').classList.remove('active');
+            }
+        });
+
+        function openBooking(roomId) {
+            currentRoom = rooms.find(r => r.id === roomId);
+            document.getElementById('bookingRoomName').textContent = currentRoom.name;
+            document.getElementById('pricePerNight').textContent = `₱${currentRoom.price.toLocaleString()}`;
+
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('checkIn').min = today;
+            document.getElementById('checkOut').min = today;
+
+            // Pre-fill name if available
+            const userData = JSON.parse(localStorage.getItem('currentUser') || '{}');
+            document.getElementById('guestName').value = localStorage.getItem('username') || '';
+            document.getElementById('guestPhone').value = userData.phone || '';
+
+            document.getElementById('bookingModal').classList.add('active');
+        }
+
+        function closeBooking() {
+            document.getElementById('bookingModal').classList.remove('active');
+            // Clear form
+            document.getElementById('guestName').value = '';
+            document.getElementById('guestPhone').value = '';
+            document.getElementById('checkIn').value = '';
+            document.getElementById('checkOut').value = '';
+            document.getElementById('paymentMethod').value = '';
+            calculateTotal();
+        }
+
+        function closeBookingOnOverlay(event) {
+            if (event.target === event.currentTarget) closeBooking();
+        }
+
+        function calculateTotal() {
+            const checkIn = new Date(document.getElementById('checkIn').value);
+            const checkOut = new Date(document.getElementById('checkOut').value);
+            
+            if (checkIn && checkOut && checkOut > checkIn) {
+                const nights = Math.ceil((checkOut - checkIn) / (1000 * 60 * 60 * 24));
+                document.getElementById('numNights').textContent = nights;
+                document.getElementById('totalAmount').textContent = `₱${(nights * currentRoom.price).toLocaleString()}`;
+            } else {
+                document.getElementById('numNights').textContent = '0';
+                document.getElementById('totalAmount').textContent = '₱0';
+            }
+        }
+
+        function confirmBooking() {
+            const guestName = document.getElementById('guestName').value.trim();
+            const guestPhone = document.getElementById('guestPhone').value.trim();
+            const checkIn = document.getElementById('checkIn').value;
+            const checkOut = document.getElementById('checkOut').value;
+            const paymentMethod = document.getElementById('paymentMethod').value;
+            
+            // Validation
+            if (!guestName || !guestPhone || !checkIn || !checkOut || !paymentMethod) {
+                alert('Please fill in all required fields!');
+                return;
+            }
+
+            // Validate Philippine phone number
+            const phoneRegex = /^(09|\+639)\d{9}$/;
+            const cleanPhone = guestPhone.replace(/\s/g, '').replace(/-/g, '');
+            if (!phoneRegex.test(cleanPhone)) {
+                alert('Please enter a valid Philippine phone number!\nFormat: 09123456789 or +639123456789');
+                return;
+            }
+
+            const nights = Math.ceil((new Date(checkOut) - new Date(checkIn)) / (1000 * 60 * 60 * 24));
+            if (nights <= 0) {
+                alert('Check-out date must be after check-in date!');
+                return;
+            }
+            
+            const total = nights * currentRoom.price;
+            const username = localStorage.getItem('username');
+
+            const booking = {
+                roomId: currentRoom.id,
+                roomName: currentRoom.name,
+                guestName: guestName,
+                guestPhone: cleanPhone,
+                checkIn, 
+                checkOut, 
+                nights, 
+                totalPrice: total,
+                paymentMethod: paymentMethod,
+                status: 'Confirmed',
+                bookedAt: new Date().toISOString()
+            };
+
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const userIndex = users.findIndex(u => u.username === username);
+            
+            if (userIndex !== -1) {
+                // Update user phone
+                users[userIndex].phone = cleanPhone;
+                
+                if (!users[userIndex].bookings) users[userIndex].bookings = [];
+                users[userIndex].bookings.push(booking);
+                localStorage.setItem('users', JSON.stringify(users));
+                
+                const userData = JSON.parse(localStorage.getItem('currentUser') || '{}');
+                userData.phone = cleanPhone;
+                userData.bookings = users[userIndex].bookings;
+                localStorage.setItem('currentUser', JSON.stringify(userData));
+            }
+
+            // Show confirmation with payment details
+            let paymentInstructions = '';
+            if (paymentMethod === 'GCash') {
+                paymentInstructions = '\n\n📱 GCash Payment Instructions:\n1. Send ₱' + total.toLocaleString() + ' to GCash: 0917-123-4567\n2. Screenshot your receipt\n3. Send to info@palmhaven.com\n4. Reference: ' + username + '-' + Date.now().toString().slice(-4);
+            } else if (paymentMethod === 'Bank Transfer') {
+                paymentInstructions = '\n\n🏦 Bank Transfer Instructions:\nBank: BDO\nAccount: 1234-5678-9012\nName: Palm Haven Resort\nAmount: ₱' + total.toLocaleString() + '\nReference: ' + username + '-' + Date.now().toString().slice(-4) + '\nEmail receipt to info@palmhaven.com';
+            } else {
+                paymentInstructions = '\n\n💵 Cash Payment:\nPlease pay ₱' + total.toLocaleString() + ' at the front desk during check-in.\nBring a valid ID for verification.';
+            }
+
+            alert(`✅ Booking Confirmed!\n\nRoom: ${currentRoom.name}\nGuest: ${guestName}\nPhone: ${cleanPhone}\nCheck-in: ${checkIn}\nCheck-out: ${checkOut}\nNights: ${nights}\nTotal: ₱${total.toLocaleString()}\nPayment: ${paymentMethod}${paymentInstructions}\n\nA confirmation SMS will be sent to your phone.`);
+            
+            closeBooking();
+            
+            // Update admin stats if panel is open
+            if (document.getElementById('adminPanel').classList.contains('active')) {
+                updateAdminStats();
+                loadAdminData();
+            }
+        }
+
+        function showMyBookings() {
+            const userData = JSON.parse(localStorage.getItem('currentUser') || '{}');
+            const bookings = userData.bookings || [];
+            if (bookings.length === 0) {
+                alert('No bookings yet.');
+                return;
+            }
+            alert(bookings.map((b, i) => `${i+1}. ${b.roomName}\n   Date: ${b.checkIn} to ${b.checkOut}\n   Total: ₱${b.totalPrice.toLocaleString()}\n   Payment: ${b.paymentMethod}`).join('\n\n'));
+        }
+
+        function showProfile() {
+            const username = localStorage.getItem('username');
+            const userData = JSON.parse(localStorage.getItem('currentUser') || '{}');
+            alert(`Username: ${username}\nEmail: ${userData.email || 'N/A'}\nPhone: ${userData.phone || 'N/A'}\nTotal Bookings: ${(userData.bookings || []).length}`);
+        }
+
+        function logout() {
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('username');
+            localStorage.removeItem('currentUser');
+            window.location.reload();
+        }
+
+        generateRooms();
+    </script>
+</body>
+</html>
